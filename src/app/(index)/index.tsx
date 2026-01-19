@@ -182,6 +182,15 @@ export default function IndexRoute() {
     setPaddleX(newX);
   };
 
+  const handlePointerMove = (e: any) => {
+    handlePaddleMove(e.nativeEvent.pageX || e.nativeEvent.clientX);
+  };
+
+  const handlePointerStart = (e: any) => {
+    if (!started) setStarted(true);
+    handlePaddleMove(e.nativeEvent.pageX || e.nativeEvent.clientX);
+  };
+
   return (
     <View style={{ flex: 1, backgroundColor: "#1a1a2e" }}>
       <View
@@ -231,11 +240,10 @@ export default function IndexRoute() {
       />
 
       <Pressable
-        onTouchMove={(e) => handlePaddleMove(e.nativeEvent.pageX)}
-        onTouchStart={(e) => {
-          if (!started) setStarted(true);
-          handlePaddleMove(e.nativeEvent.pageX);
-        }}
+        onTouchMove={handlePointerMove}
+        onTouchStart={handlePointerStart}
+        onMouseMove={handlePointerMove}
+        onPress={handlePointerStart}
         style={{
           position: "absolute",
           bottom: 0,
